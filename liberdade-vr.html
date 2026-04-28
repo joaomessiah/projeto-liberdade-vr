@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D/VR Liberdade – Projeto Liberdade</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .vr-page {
+      background: #1a1208;
+      min-height: calc(100vh - 64px);
+      padding: 2.5rem 1.25rem 3rem;
+    }
+
+    .vr-page-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #c4a97a;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-link:hover {
+      color: #d9a441;
+    }
+
+    .vr-page-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .vr-page-header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: #f6eadc;
+      margin-bottom: 0.4rem;
+    }
+
+    .vr-page-header .eyebrow {
+      color: #f3c15d;
+    }
+
+    .vr-page-header p.intro {
+      color: #c4a97a;
+      font-size: 0.95rem;
+      max-width: 680px;
+    }
+
+    .unity-wrapper {
+      border-radius: 1.2rem;
+      overflow: hidden;
+    }
+
+    #unity-container {
+      position: relative;
+      width: 100%;
+    }
+
+    #unity-canvas {
+      display: block;
+      margin: 0 auto;
+    }
+
+    #unity-loading-bar {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
+      text-align: center;
+    }
+
+    #unity-logo {
+      width: 154px;
+      height: 130px;
+      background: url('unity-build/TemplateData/unity-logo-dark.png') no-repeat center;
+    }
+
+    #unity-progress-bar-empty {
+      width: 141px;
+      height: 18px;
+      margin-top: 10px;
+      margin-left: 6.5px;
+      background: url('unity-build/TemplateData/progress-bar-empty-dark.png') no-repeat center;
+    }
+
+    #unity-progress-bar-full {
+      width: 0%;
+      height: 18px;
+      background: url('unity-build/TemplateData/progress-bar-full-dark.png') no-repeat center;
+    }
+
+    #unity-warning {
+      position: absolute;
+      left: 50%;
+      top: 5%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 10px;
+      display: none;
+      z-index: 5;
+    }
+
+    #unity-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.4rem 0.75rem;
+      background: #1a1208;
+    }
+
+    #unity-logo-title-footer {
+      width: 102px;
+      height: 38px;
+      background: url('unity-build/TemplateData/unity-logo-title-footer.png') no-repeat center left;
+      background-size: contain;
+    }
+
+    #unity-build-title {
+      color: #c4a97a;
+      font-family: Arial, sans-serif;
+      font-size: 1rem;
+    }
+
+    #unity-fullscreen-button {
+      cursor: pointer;
+      width: 38px;
+      height: 38px;
+      background: url('unity-build/TemplateData/fullscreen-button.png') no-repeat center;
+      background-size: contain;
+      opacity: 0.8;
+      transition: opacity 0.15s;
+    }
+
+    #unity-fullscreen-button:hover {
+      opacity: 1;
+    }
+
+    .vr-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .vr-info-card {
+      background: #271d16;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid #3d2d1e;
+    }
+
+    .vr-info-card h3 {
+      color: #f3c15d;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .vr-info-card ul {
+      padding-left: 1.1rem;
+    }
+
+    .vr-info-card li {
+      color: #c4a97a;
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    .vr-info-card p {
+      color: #c4a97a;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Mobile Unity full-screen handling */
+    #unity-container.unity-mobile {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 100;
+    }
+
+    #unity-container.unity-mobile canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    @media (max-width: 700px) {
+      .vr-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo">Projeto Liberdade</a>
+
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#home" data-i18n="nav_home">Home</a></li>
+        <li><a href="index.html#history" data-i18n="nav_history">História</a></li>
+        <li><a href="index.html#methods" data-i18n="nav_methods">Métodos e Dados</a></li>
+        <li><a href="index.html#vr" data-i18n="nav_vr">3D/VR Liberdade</a></li>
+        <li><a href="index.html#references" data-i18n="nav_references">Referências</a></li>
+        <li><a href="index.html#contact" data-i18n="nav_contact">Contato</a></li>
+      </ul>
+
+      <div class="language-switch">
+        <button onclick="setLanguage('pt')" id="btn-pt">PT-BR</button>
+        <button onclick="setLanguage('en')" id="btn-en">EN-US</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="vr-page">
+    <div class="vr-page-inner">
+      <a href="index.html#vr" class="back-link" data-i18n="vr_back">← Voltar</a>
+
+      <div class="vr-page-header">
+        <p class="eyebrow" data-i18n="vr_eyebrow">Experiência interativa</p>
+        <h1 data-i18n="vr_title">3D/VR Liberdade</h1>
+        <p class="intro" data-i18n="vr_intro">Explore a Liberdade histórica em um ambiente 3D interativo. A experiência inclui instruções de navegação e pontos de interesse históricos.</p>
+      </div>
+
+      <div class="unity-wrapper">
+        <div id="unity-container">
+          <canvas id="unity-canvas" tabindex="-1"></canvas>
+          <div id="unity-loading-bar">
+            <div id="unity-logo"></div>
+            <div id="unity-progress-bar-empty">
+              <div id="unity-progress-bar-full"></div>
+            </div>
+          </div>
+          <div id="unity-warning"></div>
+        </div>
+        <div id="unity-footer">
+          <div id="unity-logo-title-footer"></div>
+          <div id="unity-fullscreen-button"></div>
+          <div id="unity-build-title">Liberdade</div>
+        </div>
+      </div>
+
+      <div class="vr-bottom-grid">
+        <div class="vr-info-card">
+          <h3 data-i18n="instructions_title">Como navegar</h3>
+          <ul>
+            <li data-i18n="instruction_1">Use W A S D para se mover.</li>
+            <li data-i18n="instruction_2">Use o mouse para olhar ao redor.</li>
+            <li data-i18n="instruction_3">Pressione ESC para liberar o cursor.</li>
+          </ul>
+        </div>
+
+        <div class="vr-info-card">
+          <h3 data-i18n="vr_about_title">Sobre a experiência</h3>
+          <p data-i18n="vr_about_text">Uma reconstrução digital da região da Liberdade em São Paulo, 1821. Visite os lugares de memória: a Cadeia, o Pelourinho, o Morro da Forca e o Cemitério dos Aflitos.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footer_text">Projeto Liberdade • Reconstrução digital e memória histórica</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    var canvas = document.querySelector("#unity-canvas");
+
+    function unityShowBanner(msg, type) {
+      var warningBanner = document.querySelector("#unity-warning");
+      function updateBannerVisibility() {
+        warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+      }
+      var div = document.createElement('div');
+      div.innerHTML = msg;
+      warningBanner.appendChild(div);
+      if (type == 'error') div.style = 'background: red; padding: 10px;';
+      else {
+        if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+        setTimeout(function() {
+          warningBanner.removeChild(div);
+          updateBannerVisibility();
+        }, 5000);
+      }
+      updateBannerVisibility();
+    }
+
+    var buildUrl = "unity-build/Build";
+    var loaderUrl = buildUrl + "/unity-build.loader.js";
+    var config = {
+      arguments: [],
+      dataUrl: buildUrl + "/unity-build.data",
+      frameworkUrl: buildUrl + "/unity-build.framework.js",
+      codeUrl: buildUrl + "/unity-build.wasm",
+      streamingAssetsUrl: "unity-build/StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "Liberdade",
+      productVersion: "0.1.0",
+      showBanner: unityShowBanner,
+    };
+
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+      var meta = document.createElement('meta');
+      meta.name = 'viewport';
+      meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+      document.getElementsByTagName('head')[0].appendChild(meta);
+      document.querySelector("#unity-container").className = "unity-mobile";
+      canvas.className = "unity-mobile";
+    } else {
+      canvas.style.width = "960px";
+      canvas.style.height = "600px";
+    }
+
+    document.querySelector("#unity-loading-bar").style.display = "block";
+
+    var script = document.createElement("script");
+    script.src = loaderUrl;
+    script.onload = () => {
+      createUnityInstance(canvas, config, (progress) => {
+        document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
+      }).then((unityInstance) => {
+        document.querySelector("#unity-loading-bar").style.display = "none";
+        document.querySelector("#unity-fullscreen-button").onclick = () => {
+          unityInstance.SetFullscreen(1);
+        };
+      }).catch((message) => {
+        alert(message);
+      });
+    };
+
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>

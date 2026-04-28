@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeto Liberdade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="#home" class="logo">Projeto Liberdade</a>
+
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-i18n="nav_home">Home</a></li>
+        <li><a href="#history" data-i18n="nav_history">História</a></li>
+        <li><a href="#methods" data-i18n="nav_methods">Métodos e Dados</a></li>
+        <li><a href="#vr" data-i18n="nav_vr">3D/VR Liberdade</a></li>
+        <li><a href="#references" data-i18n="nav_references">Referências</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Contato</a></li>
+      </ul>
+
+      <div class="language-switch">
+        <button onclick="setLanguage('pt')" id="btn-pt">PT-BR</button>
+        <button onclick="setLanguage('en')" id="btn-en">EN-US</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero section">
+      <div class="hero-content">
+        <p class="eyebrow" data-i18n="hero_eyebrow">Reconstrução digital • Memória • Patrimônio</p>
+        <h1 data-i18n="hero_title">Liberdade: memória negra, indígena e escravizada em São Paulo</h1>
+        <p data-i18n="hero_text">
+          Um projeto digital que reconstrói e interpreta espaços históricos ligados à punição pública,
+          marginalização social, devoção e resistência na antiga região da Liberdade.
+        </p>
+        <div class="hero-buttons">
+          <a href="#vr" class="button primary" data-i18n="hero_button_vr">Explorar 3D/VR</a>
+          <a href="#history" class="button secondary" data-i18n="hero_button_history">Conhecer a história</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="history" class="section">
+      <div class="section-header">
+        <p class="eyebrow" data-i18n="history_eyebrow">Contexto histórico</p>
+        <h2 data-i18n="history_title">Lugares de memória na Liberdade</h2>
+        <p data-i18n="history_p1">O Projeto Liberdade não é um jogo. Trata-se de um walking simulator e de uma simulação baseada no espaço, desenvolvida para oferecer uma compreensão histórica de uma área marginalizada da cidade de São Paulo no início do século XIX, com foco específico no ano de 1821.</p>
+        <p>
+        <p data-i18n="history_p2">A experiência reconstrói um percurso espacial associado a indivíduos que foram submetidos à punição pública e à execução. Ao conduzir o usuário por essa sequência de locais, o projeto evidencia como o espaço urbano foi organizado para controlar, punir e marginalizar determinadas populações.</p>
+        <p data-i18n="history_p3">Em vez de entretenimento, o objetivo do projeto é promover uma reflexão crítica sobre o passado. Ele foi cuidadosamente desenvolvido para apresentar, de forma respeitosa, a história das pessoas que perderam suas vidas nesses contextos, evitando a espetacularização ou distorção da violência histórica.</p>
+        <p data-i18n="history_p4">Dessa forma, o Projeto Liberdade busca tornar visível uma paisagem histórica amplamente apagada, contribuindo para discussões mais amplas sobre memória, patrimônio e justiça social.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <span class="card-number">01</span>
+          <h3 data-i18n="place_1_title">Prédio da Cadeia</h3>
+          <p data-i18n="place_1_text">Espaço de detenção onde pessoas acusadas aguardavam julgamento ou execução. Funcionava junto à Câmara, representando o poder judicial e administrativo da cidade.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-number">02</span>
+          <h3 data-i18n="place_2_title">Pelourinho</h3>
+          <p data-i18n="place_2_text">Local de punição pública, onde pessoas — especialmente escravizadas — eram castigadas como forma de controle social e demonstração de autoridade.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-number">03</span>
+          <h3 data-i18n="place_3_title">Morro da Forca</h3>
+          <p data-i18n="place_3_text">Área destinada a execuções públicas. Por sua posição elevada, as mortes eram visíveis à população, reforçando o caráter exemplar da punição.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-number">04</span>
+          <h3 data-i18n="place_4_title">Cemitério dos Aflitos</h3>
+          <p data-i18n="place_4_text">Local destinado ao sepultamento de pessoas marginalizadas, como escravizados, pobres e condenados. Os enterros eram simples e, muitas vezes, sem identificação.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-number">05</span>
+          <h3 data-i18n="place_5_title">Capela dos Aflitos</h3>
+          <p data-i18n="place_5_text">Espaço de devoção ligado à memória das pessoas enterradas no cemitério. Hoje, permanece como um dos poucos vestígios materiais desse passado na Liberdade.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="methods" class="section section-alt">
+      <div class="section-header">
+        <p class="eyebrow" data-i18n="methods_eyebrow">Como o projeto foi feito</p>
+        <h2 data-i18n="methods_title">Métodos e Dados</h2>
+        <p data-i18n="methods_intro">
+          A reconstrução combina mapas históricos, referências bibliográficas, modelagem 3D, análise espacial e níveis de certeza.
+        </p>
+      </div>
+
+      <div class="method-list">
+        <div>
+          <h3 data-i18n="method_1_title">Mapas históricos</h3>
+          <p data-i18n="method_1_text">Uso de cartografia antiga para localizar ruas, igrejas, cemitérios e espaços públicos desaparecidos.</p>
+        </div>
+        <div>
+          <h3 data-i18n="method_2_title">Reconstrução 3D</h3>
+          <p data-i18n="method_2_text">Modelagem do ambiente histórico com base em fontes visuais, textuais e espaciais.</p>
+        </div>
+        <div>
+          <h3 data-i18n="method_3_title">Níveis de certeza</h3>
+          <p data-i18n="method_3_text">Diferenciação entre elementos bem documentados, interpretados e hipotéticos.</p>
+        </div>
+        <div>
+          <h3 data-i18n="method_4_title">Unity WebGL</h3>
+          <p data-i18n="method_4_text">Publicação do ambiente 3D no navegador para acesso online.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="vr" class="section">
+      <div class="section-header">
+        <p class="eyebrow" data-i18n="vr_eyebrow">Experiência interativa</p>
+        <h2 data-i18n="vr_title">3D/VR Liberdade</h2>
+        <p data-i18n="vr_intro">
+          Explore a Liberdade histórica em um ambiente 3D interativo. A experiência inclui instruções de navegação e pontos de interesse históricos.
+        </p>
+      </div>
+
+      <div class="vr-box">
+        <div class="vr-placeholder">
+          <h3 data-i18n="vr_placeholder_title">Caminho da Forca, São Paulo, 1821</h3>
+          <p data-i18n="vr_placeholder_text">Clique para carregar a experiência 3D interativa da região da Liberdade.</p>
+          <a class="button primary" href="liberdade-vr.html" data-i18n="vr_button">Carregar experiência 3D</a>
+        </div>
+
+        <div class="instructions">
+          <h3 data-i18n="instructions_title">Como navegar</h3>
+          <ul>
+            <li data-i18n="instruction_1">Use W A S D para se mover.</li>
+            <li data-i18n="instruction_2">Use o mouse para olhar ao redor.</li>
+            <li data-i18n="instruction_3">Pressione ESC para liberar o cursor.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="references" class="section section-alt">
+      <div class="section-header">
+        <p class="eyebrow" data-i18n="references_eyebrow">Fontes</p>
+        <h2 data-i18n="references_title">Publicações e Referências</h2>
+        <p data-i18n="references_intro">
+          Esta seção reunirá artigos, mapas históricos, imagens, documentos e referências bibliográficas usados no projeto.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-header">
+        <p class="eyebrow" data-i18n="contact_eyebrow">Contato</p>
+        <h2 data-i18n="contact_title">Sobre o projeto</h2>
+        <p data-i18n="contact_intro">
+          Projeto acadêmico em desenvolvimento sobre memória, patrimônio digital e reconstrução 3D da região da Liberdade, São Paulo.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footer_text">Projeto Liberdade • Reconstrução digital e memória histórica</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

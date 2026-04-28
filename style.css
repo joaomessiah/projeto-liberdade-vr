@@ -1,0 +1,315 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2933;
+  background: #f7f3ed;
+  line-height: 1.6;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(39, 29, 22, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+.navbar {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.logo {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+}
+
+.nav-links a {
+  color: #f6eadc;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+  color: #d9a441;
+}
+
+.language-switch {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.language-switch button,
+.menu-toggle {
+  border: 1px solid #d9a441;
+  background: transparent;
+  color: #fff;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.language-switch button.active {
+  background: #d9a441;
+  color: #271d16;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.2rem;
+}
+
+.section {
+  padding: 5rem 1.25rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.section-alt {
+  max-width: none;
+  background: #efe3d3;
+}
+
+.section-alt > * {
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero {
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(rgba(39,29,22,0.62), rgba(39,29,22,0.62)),
+    url("assets/hero-placeholder.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  max-width: none;
+}
+
+.hero-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #b9822f;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  font-size: 0.82rem;
+}
+
+.hero .eyebrow {
+  color: #f3c15d;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 1.05;
+  margin-bottom: 1.3rem;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: #271d16;
+}
+
+h3 {
+  color: #271d16;
+  margin-bottom: 0.5rem;
+}
+
+.hero p,
+.section-header p {
+  max-width: 780px;
+  font-size: 1.1rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.2rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.button.primary {
+  background: #b9822f;
+  color: #fff;
+}
+
+.button.secondary {
+  background: #fff;
+  color: #271d16;
+}
+
+.section-header {
+  margin-bottom: 2.5rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.card {
+  background: #fffaf3;
+  padding: 1.5rem;
+  border-radius: 1.2rem;
+  box-shadow: 0 10px 30px rgba(39, 29, 22, 0.08);
+  border: 1px solid #ead8c2;
+}
+
+.card-number {
+  color: #b9822f;
+  font-weight: 700;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.method-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.vr-box {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.vr-placeholder {
+  min-height: 420px;
+  border-radius: 1.4rem;
+  background:
+    linear-gradient(rgba(39,29,22,0.72), rgba(39,29,22,0.72)),
+    url("assets/unity-placeholder.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.vr-placeholder h3 {
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.vr-placeholder p {
+  max-width: 600px;
+  margin-bottom: 1.5rem;
+}
+
+.instructions {
+  background: #271d16;
+  color: #f6eadc;
+  padding: 2rem;
+  border-radius: 1.4rem;
+}
+
+.instructions h3 {
+  color: #f3c15d;
+}
+
+.instructions ul {
+  padding-left: 1.2rem;
+}
+
+.instructions li {
+  margin-bottom: 0.8rem;
+}
+
+.footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: #271d16;
+  color: #f6eadc;
+}
+
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    background: #271d16;
+    padding: 1.5rem;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .cards-grid,
+  .method-list,
+  .vr-box {
+    grid-template-columns: 1fr;
+  }
+
+  .language-switch {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .language-switch button {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  .section {
+    padding: 3.5rem 1rem;
+  }
+}
